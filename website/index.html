@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LearnDesigning - Master Photoshop, Figma, UI/UX & Design Theory</title>
+  <meta name="description" content="Learn modern graphic design, UI/UX design, typography, brand identity, and tools like Photoshop, Illustrator, Blender and Figma with comprehensive production-ready guides.">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/animations.css">
+  
+  <!-- SEO Meta Tags -->
+  <meta property="og:title" content="LearnDesigning - Free Premium Design Education">
+  <meta property="og:description" content="Premium tutorials and articles on UI/UX, typography, Blender, Photoshop, and more.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <!-- Supabase -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  
+  <style>
+    /* Hero Styles */
+    .hero {
+      position: relative;
+      padding: 10rem 2rem 8rem;
+      text-align: center;
+      background: linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+      overflow: hidden;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      padding: 0.5rem 1rem;
+      background: rgba(36, 84, 214, 0.1);
+      color: var(--primary);
+      border-radius: 100px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: 4rem;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(135deg, var(--text-primary) 30%, var(--primary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      color: var(--text-secondary);
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    /* Standard Elements Grid */
+    .section-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 3rem;
+    }
+
+    .article-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 2.5rem;
+    }
+
+    .article-card {
+      background: var(--bg-card);
+      border: 1px solid var(--gray-border);
+      border-radius: var(--rounded-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .article-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .card-img-wrapper {
+      position: relative;
+      height: 220px;
+      overflow: hidden;
+    }
+
+    .card-img-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .article-card:hover .card-img-wrapper img {
+      transform: scale(1.05);
+    }
+
+    .card-content {
+      padding: 1.5rem;
+    }
+
+    .card-meta {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .card-title {
+      font-size: 1.35rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .card-excerpt {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Popular Categories Grid */
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .cat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--gray-border);
+      padding: 2rem;
+      border-radius: var(--rounded-md);
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+
+    .cat-card:hover {
+      background: var(--primary);
+      color: white;
+      transform: translateY(-4px);
+    }
+
+    /* Newsletter Widget */
+    .newsletter {
+      background: linear-gradient(135deg, var(--bg-secondary) 0%, rgba(124,58,237,0.05) 100%);
+      border: 1px solid var(--gray-border);
+      border-radius: var(--rounded-lg);
+      padding: 4rem;
+      text-align: center;
+      max-width: 1000px;
+      margin: 4rem auto;
+    }
+
+    .newsletter form {
+      display: flex;
+      gap: 1rem;
+      max-width: 500px;
+      margin: 2rem auto 0;
+    }
+
+    .newsletter input {
+      flex: 1;
+      padding: 0.8rem 1.2rem;
+      border-radius: var(--rounded-sm);
+      border: 1px solid var(--gray-border);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <nav class="nav-container">
+      <a href="index.html" class="logo">
+        ✨ LearnDesigning
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="articles.html">Articles</a>
+        <div class="dropdown">
+          <a href="#">Categories ▾</a>
+          <div class="dropdown-menu">
+            <a href="categories/photoshop.html">Photoshop</a>
+            <a href="categories/illustrator.html">Illustrator</a>
+            <a href="categories/figma.html">Figma</a>
+            <a href="categories/canva.html">Canva</a>
+            <a href="categories/blender.html">Blender</a>
+            <a href="categories/uiux.html">UI & UX</a>
+            <a href="categories/typography.html">Typography</a>
+            <a href="categories/color-theory.html">Color Theory</a>
+            <a href="categories/logo-design.html">Logo Design</a>
+            <a href="categories/branding.html">Branding</a>
+          </div>
+        </div>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="search-toggle" onclick="location.href='search.html'" aria-label="Search">🔍</button>
+        <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle Theme">🌙</button>
+        <a href="login.html" class="btn-primary">Login</a>
+        <button class="mobile-menu-btn" onclick="toggleMobileNav()">☰</button>
+      </div>
+    </nav>
+    <div class="mobile-nav" id="mobileNav">
+      <a href="index.html">Home</a>
+      <a href="articles.html">Articles</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="login.html">Login</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="blob-1" style="top: 10%; left: 10%;"></div>
+    <div class="blob-2" style="bottom: 10%; right: 10%;"></div>
+    <div class="hero-content animate-slide-up">
+      <span class="hero-tag">Learn from Industry Experts</span>
+      <h1>Master Graphic Design, UI/UX, Tools & Theory</h1>
+      <p>High-quality, production-ready lessons. Advance from beginner basics to advanced styling and systems completely for free.</p>
+      <div class="hero-ctas">
+        <a href="articles.html" class="btn-primary" style="font-size: 1.1rem; padding: 0.8rem 2rem;">Start Learning</a>
+        <a href="about.html" class="btn-primary" style="background: transparent; border: 1px solid var(--gray-border); color: var(--text-primary) !important;">Our Mission</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Popular Categories -->
+  <section class="section-container">
+    <div class="section-header">
+      <div>
+        <h2>Explore Categories</h2>
+        <p style="color: var(--text-secondary); margin-top: 0.5rem;">Choose your path of creative expertise</p>
+      </div>
+    </div>
+    <div class="cat-grid">
+      <a href="categories/photoshop.html" class="cat-card"><h4>Photoshop</h4></a>
+      <a href="categories/illustrator.html" class="cat-card"><h4>Illustrator</h4></a>
+      <a href="categories/figma.html" class="cat-card"><h4>Figma</h4></a>
+      <a href="categories/blender.html" class="cat-card"><h4>Blender</h4></a>
+      <a href="categories/uiux.html" class="cat-card"><h4>UI/UX</h4></a>
+      <a href="categories/typography.html" class="cat-card"><h4>Typography</h4></a>
+    </div>
+  </section>
+
+  <!-- Featured Articles -->
+  <section class="section-container" style="background: var(--bg-secondary);">
+    <div class="section-header">
+      <div>
+        <h2>Featured Articles</h2>
+        <p style="color: var(--text-secondary); margin-top: 0.5rem;">Handpicked high-quality guides for you</p>
+      </div>
+      <a href="articles.html" style="color: var(--primary); font-weight: 600;">View all →</a>
+    </div>
+    <div class="article-grid" id="featuredArticles">
+      <!-- Fallback static elements loaded first, dynamically updated via script -->
+      <div class="article-card" onclick="location.href='article.html?slug=mastering-figma-auto-layout'">
+        <div class="card-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1611532736597-de2d4265fba3?auto=format&fit=crop&w=600&q=80" alt="Figma Design">
+        </div>
+        <div class="card-content">
+          <div class="card-meta">
+            <span>Figma</span>
+            <span>•</span>
+            <span>8 Min Read</span>
+          </div>
+          <h3 class="card-title">Mastering Figma Auto Layout 5.0</h3>
+          <p class="card-excerpt">A deep-dive tutorial on building responsive layout engines, dynamic components and advanced design systems in Figma.</p>
+        </div>
+      </div>
+      
+      <div class="article-card" onclick="location.href='article.html?slug=essential-typography-rules'">
+        <div class="card-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?auto=format&fit=crop&w=600&q=80" alt="Typography">
+        </div>
+        <div class="card-content">
+          <div class="card-meta">
+            <span>Typography</span>
+            <span>•</span>
+            <span>6 Min Read</span>
+          </div>
+          <h3 class="card-title">Essential Typography Rules for Digital Interfaces</h3>
+          <p class="card-excerpt">How to select, scale, pair and audit modern system font families for perfect readable web platforms.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="newsletter">
+    <h2>Subscribe to our creative newsletter</h2>
+    <p style="color: var(--text-secondary); margin-top: 0.5rem; max-width: 600px; margin-inline: auto;">Get exclusive UI packages, custom grid frameworks, premium design theory lessons, and Photoshop source files directly in your inbox.</p>
+    <form onsubmit="event.preventDefault(); alert('Thank you for subscribing!');">
+      <input type="email" placeholder="Enter your email address" required>
+      <button type="submit" class="btn-primary">Subscribe</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-brand">
+        <a href="index.html" class="logo" style="font-size: 1.8rem;">✨ LearnDesigning</a>
+        <p>Your production-grade education network for digital tools, layout systems, design theories, and interface mechanics.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="articles.html">Articles</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="categories/figma.html">Figma</a></li>
+          <li><a href="categories/uiux.html">UI/UX Design</a></li>
+          <li><a href="categories/photoshop.html">Photoshop</a></li>
+          <li><a href="categories/blender.html">Blender</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 LearnDesigning. All rights reserved. Built by Shoaib Ali.</p>
+      <div class="social-icons">
+        <a href="#">Twitter</a>
+        <a href="#">Dribbble</a>
+        <a href="#">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JS -->
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

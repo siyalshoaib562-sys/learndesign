@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - LearnDesigning</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/animations.css">
+  
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    .admin-dashboard-layout {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 3rem;
+    }
+
+    .admin-sidebar {
+      background: var(--bg-card);
+      border: 1px solid var(--gray-border);
+      border-radius: var(--rounded-md);
+      padding: 2rem;
+      height: fit-content;
+    }
+
+    .sidebar-menu-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 0.8rem 1rem;
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      font-weight: 500;
+      border-radius: var(--rounded-sm);
+      cursor: pointer;
+      margin-bottom: 0.5rem;
+    }
+
+    .sidebar-menu-btn:hover, .sidebar-menu-btn.active {
+      background: var(--primary);
+      color: white;
+    }
+
+    .admin-content {
+      background: var(--bg-card);
+      border: 1px solid var(--gray-border);
+      border-radius: var(--rounded-md);
+      padding: 3rem;
+    }
+
+    .management-form-field {
+      width: 100%;
+      padding: 0.8rem;
+      background: var(--bg-primary);
+      border: 1px solid var(--gray-border);
+      color: var(--text-primary);
+      border-radius: var(--rounded-sm);
+      margin-bottom: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="admin-dashboard-layout animate-fade-in">
+    <aside class="admin-sidebar">
+      <h3 style="margin-bottom: 2rem;">⚡ Admin Studio</h3>
+      <button class="sidebar-menu-btn active" onclick="switchView('overview')">Overview Statics</button>
+      <button class="sidebar-menu-btn" onclick="switchView('publish')">Publish Article</button>
+      <button class="sidebar-menu-btn" onclick="logoutAdmin()" style="margin-top: 5rem; color: #f43f5e;">Logout Workspace</button>
+    </aside>
+
+    <section class="admin-content" id="dashboardViewport">
+      <!-- Dynamic workspace content loaded by JavaScript -->
+    </section>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

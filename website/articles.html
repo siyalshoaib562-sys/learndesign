@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Articles - LearnDesigning</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/animations.css">
+  
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  
+  <style>
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 3rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--gray-border);
+    }
+
+    .filter-groups {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-select, .search-input-field {
+      padding: 0.6rem 1.2rem;
+      border-radius: var(--rounded-sm);
+      border: 1px solid var(--gray-border);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-size: 0.95rem;
+    }
+
+    .search-input-field {
+      min-width: 280px;
+    }
+
+    .page-title {
+      font-size: 3rem;
+      margin-top: 3rem;
+      margin-bottom: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header id="header-placeholder"></header>
+
+  <!-- Page Content -->
+  <main class="section-container animate-fade-in">
+    <h1 class="page-title">Articles Library</h1>
+    <p style="color: var(--text-secondary); margin-bottom: 3rem;">Explore all tutorials, visual design patterns, and full-stack UX techniques.</p>
+
+    <div class="filter-bar">
+      <input type="text" id="articleSearch" class="search-input-field" placeholder="Search by title, topic..." onkeyup="filterArticles()">
+      
+      <div class="filter-groups">
+        <select id="categoryFilter" class="filter-select" onchange="filterArticles()">
+          <option value="all">All Categories</option>
+          <option value="photoshop">Photoshop</option>
+          <option value="illustrator">Illustrator</option>
+          <option value="figma">Figma</option>
+          <option value="canva">Canva</option>
+          <option value="blender">Blender</option>
+          <option value="uiux">UI & UX</option>
+          <option value="typography">Typography</option>
+          <option value="color-theory">Color Theory</option>
+          <option value="logo-design">Logo Design</option>
+          <option value="branding">Branding</option>
+        </select>
+
+        <select id="sortFilter" class="filter-select" onchange="filterArticles()">
+          <option value="newest">Newest First</option>
+          <option value="oldest">Oldest First</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Article Cards List -->
+    <div class="article-grid" id="articlesContainer">
+      <div class="animate-shimmer" style="height: 380px; border-radius: var(--rounded-md);"></div>
+      <div class="animate-shimmer" style="height: 380px; border-radius: var(--rounded-md);"></div>
+      <div class="animate-shimmer" style="height: 380px; border-radius: var(--rounded-md);"></div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer id="footer-placeholder"></footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/articles.js"></script>
+</body>
+</html>
